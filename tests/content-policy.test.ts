@@ -139,7 +139,7 @@ describe("reviewed snapshot and guide pins stay consistent", () => {
       if (file.endsWith(".mdx")) {
         expect(prop, rel).toBeTruthy();
         expect(reviewed, rel).toBeTruthy();
-        const paths = text.match(/sourcePaths:\n((?:  - .*\n)+)/)?.[1].trim().split("\n").map(line => line.trim().slice(2));
+        const paths = text.replaceAll("\r\n", "\n").match(/sourcePaths:\n((?:  - .*\n)+)/)?.[1].trim().split("\n").map(line => line.trim().slice(2));
         const note = JSON.parse(text.match(/sourcePaths=\{(\[.*?\])\}/)?.[1] ?? "null");
         expect(note, rel).toEqual(paths);
       }
