@@ -3,29 +3,35 @@ title: CLI reference
 description: The documented command surface of the Babel CLI, with links to the canonical source definitions.
 slug: docs/reference/cli
 pageType: reference
-sourceRevision: abc05bb482085d31bb71eb5a159dd3fa5f2c78ac
-reviewedAt: 2026-10-14
+sourceRevision: 1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8
+reviewedAt: 2026-12-12
 interfaces:
   - CLI
 prerequisites:
-  - Install from source
+  - Installed CLI
 sourcePaths:
   - docs/CLI_QUICKSTART.md
   - docs/CHAT_MODE.md
   - babel-cli/src/cli/sharedOptions.ts
+  - babel-cli/src/cli/workHelp.ts
 ---
 
 import DocsSourceNote from "../../../components/DocsSourceNote.astro";
 
-All commands are invoked from the Babel repository root after a source build
-as `node .\babel-cli\dist\index.js <command>` (or `node ./babel-cli/dist/index.js`
-on macOS/Linux). `babel` is not assumed to be on PATH. `/help` inside the TUI
-is canonical for in-session commands.
+After an npm install, use `babel-harness <command>` from your project.
+For source builds, use `node ./babel-cli/dist/index.js <command>` from the
+Babel repository root. Type `/help` in the TUI for in-session commands.
+
+```sh
+babel-harness doctor
+babel-harness work --ask "Fix the broken export and run the regression test"
+```
 
 ## Commands documented in the product source
 
 | Command | Purpose |
 | --- | --- |
+| `work "<task>"` | Work on a task in Chat. Use `--ask` for approval before changes or `--review thorough` for Deep. |
 | `interactive` (or bare invocation) | Start the interactive TUI/REPL; default mode chat. |
 | `"<task>"` | One-shot chat task (default `--mode chat`). |
 | `run "<task>"` | Explicit run; supports `--mode`, `--headless`, `--execution-profile`. |
@@ -61,9 +67,9 @@ and the cited source files for authoritative details.
 
 <DocsSourceNote
   pageType="reference"
-  sourceRevision="abc05bb482085d31bb71eb5a159dd3fa5f2c78ac"
-  reviewedAt="2026-10-14"
-  sourcePaths={["docs/CLI_QUICKSTART.md", "docs/CHAT_MODE.md", "babel-cli/src/cli/sharedOptions.ts"]}
+  sourceRevision="1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8"
+  reviewedAt="2026-12-12"
+  sourcePaths={["docs/CLI_QUICKSTART.md", "docs/CHAT_MODE.md", "babel-cli/src/cli/sharedOptions.ts", "babel-cli/src/cli/workHelp.ts"]}
   interfaces={["CLI"]}
-  prerequisites={["Install from source"]}
+  prerequisites={["Installed CLI"]}
 />

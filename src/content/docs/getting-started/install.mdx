@@ -1,15 +1,15 @@
 ---
-title: Install Babel from source
-description: Choose the Windows Desktop download or build the CLI from source. Babel has no published npm registry package.
+title: Install Babel
+description: Install the CLI with npm, use Desktop on Windows or Linux, or build Babel from source.
 slug: docs/getting-started/install
 pageType: tutorial
-sourceRevision: abc05bb482085d31bb71eb5a159dd3fa5f2c78ac
-reviewedAt: 2026-10-14
+sourceRevision: 1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8
+reviewedAt: 2026-12-12
 interfaces:
   - CLI
   - TUI
 prerequisites:
-  - Git
+  - Git for source builds only
   - Node.js 22.19+ (22.x line) or 24.13.1+ (24.x line)
 sourcePaths:
   - README.md
@@ -19,73 +19,49 @@ sourcePaths:
 
 import DocsSourceNote from "../../../components/DocsSourceNote.astro";
 
-Babel is **not published as an npm package**. Windows users can choose the
-checksummed Desktop assets on [Get Babel](/download/); the bundle includes
-the CLI and its Node runtime. See [Desktop](/docs/interfaces/desktop/) for
-provider setup and distribution limits. For a source install, follow the
-steps below. Install commands that fetch a `babel`/`babel-harness` package
-from the npm registry are not Babel Harness.
+## Install the CLI with npm
 
-## 1. Clone and build
+Use Node.js 22.19.0 or later on the 22 line, or 24.13.1 or later on the 24 line.
+Check your version and install the [babel-harness package](https://www.npmjs.com/package/babel-harness).
 
-PowerShell:
+```sh
+node --version
+npm install --global babel-harness@0.4.0
+babel-harness --version
+babel-harness doctor
+```
 
-```powershell
-git clone https://github.com/gthgomez/Babel.git
+Use the same install command to upgrade. The package installs `babel-harness`, `babel-agent`
+and `babel`. Use `babel-harness` if another tool already owns the short name.
+Continue to [Quickstart](/docs/getting-started/quickstart/) to set up a provider.
+
+## Install Desktop
+
+Choose Windows x64 Setup, the portable ZIP or the Linux x64 AppImage on
+[Get Babel](/download/). All three include the CLI and Node runtime.
+Verify the checksum before launching. See [Desktop setup](/docs/interfaces/desktop/).
+For macOS, use the CLI.
+
+## Build from source
+
+Clone the matching release and build from its root.
+
+```sh
+git clone --branch v0.4.0 https://github.com/gthgomez/Babel.git
 cd Babel
-npm --prefix .\babel-cli ci
-npm --prefix .\babel-cli run build
+npm --prefix ./babel-cli ci
+npm --prefix ./babel-cli run build
+node ./babel-cli/dist/index.js doctor
 ```
 
-macOS / Linux:
-
-```bash
-git clone https://github.com/gthgomez/Babel.git
-cd Babel
-npm --prefix ./babel-cli ci && npm --prefix ./babel-cli run build
-```
-
-The authoritative package root is `babel-cli/` — the repository has no root
-`package.json`. After the build, commands run as
-`node .\babel-cli\dist\index.js` (or `node ./babel-cli/dist/index.js`) from
-the repository root. `babel` is not assumed to be on PATH.
-
-## 2. Verify the build
-
-Run the no-key diagnostic — it intentionally reports missing prerequisites and
-does not need a provider key:
-
-```powershell
-node .\babel-cli\dist\index.js doctor
-```
-
-Expected state: the command runs and prints environment findings. Missing
-provider keys or Docker are legitimate findings at this stage, not failures of
-the install. Exit zero is not the only legitimate documented outcome.
-
-## 3. What about Desktop?
-
-The Windows x64 bundle includes Desktop and the authoritative CLI. Use the
-currently available Setup.exe or portable ZIP listed on [Get Babel](/download/)
-and verify its SHA256 before running it. Setup installs for the current user
-and adds a Start Menu shortcut and uninstall entry. Packages remain unsigned,
-and automatic in-place updates are unavailable. See
-[Desktop](/docs/interfaces/desktop/) for setup and qualification limits.
-
-## Requirements recap
-
-| Requirement | Needed for |
-| --- | --- |
-| Node.js 22.19+ (22.x) or 24.13.1+ (24.x) | Building and running the CLI |
-| Git | Cloning the source |
-| A provider API key | Model-backed sessions (not for inspecting the harness) |
-| Docker + sandbox image, or an isolation decision | Mutating work under the default `safe_repo` profile |
+From a source build, replace `babel-harness` with `node ./babel-cli/dist/index.js`
+when following examples from the Babel repository root.
 
 <DocsSourceNote
   pageType="tutorial"
-  sourceRevision="abc05bb482085d31bb71eb5a159dd3fa5f2c78ac"
-  reviewedAt="2026-10-14"
+  sourceRevision="1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8"
+  reviewedAt="2026-12-12"
   sourcePaths={["README.md", "docs/CLI_QUICKSTART.md", "babel-cli/package.json"]}
   interfaces={["CLI", "TUI"]}
-  prerequisites={["Git", "Node.js 22.19+ / 24.13.1+"]}
+  prerequisites={["Git for source builds only", "Node.js 22.19+ / 24.13.1+"]}
 />

@@ -14,14 +14,15 @@ interface Props {
 
 const { snapshot } = Astro.props as Props;
 const actions = getInstallActions(snapshot);
-const links = actions.filter((a) => a.notice === null);
-const notices = actions.filter((a) => a.notice !== null);
+const links = actions.filter(action => action.notice === null && snapshot.distributions.some(d =>
+  d.assetUrl === action.href && (d.kind === "portable" || d.kind === "installer")));
+const notices = actions.filter(action => action.notice !== null);
 const installer = snapshot.distributions.find(d => d.id === "desktop-windows-setup" && d.availability === "available");
 ---
-<div class="actions" aria-label="Install Babel">
+<div class="actions" aria-label="Download Desktop">
   {links.map((action) => (
     <div class="action">
-      <a class={`button ${(installer ? action.href === installer.assetUrl : action.kind === "source") ? "primary" : "secondary"}`} href={action.href}>
+      <a class={`button ${action.href === installer?.assetUrl ? "primary" : "secondary"}`} href={action.href}>
         {action.label}
       </a>
       {action.warning && <p class="action-warning">{action.warning}</p>}

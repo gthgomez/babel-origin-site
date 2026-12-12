@@ -3,8 +3,8 @@ title: Troubleshooting
 description: Missing runtime, missing provider, blocked execution, and where to look when a session does not go as expected.
 slug: docs/getting-started/troubleshooting
 pageType: guide
-sourceRevision: abc05bb482085d31bb71eb5a159dd3fa5f2c78ac
-reviewedAt: 2026-10-14
+sourceRevision: 1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8
+reviewedAt: 2026-12-12
 interfaces:
   - CLI
   - TUI
@@ -21,8 +21,8 @@ import DocsSourceNote from "../../../components/DocsSourceNote.astro";
 ## Start with diagnostics
 
 ```powershell
-node .\babel-cli\dist\index.js doctor
-node .\babel-cli\dist\index.js setup --json
+babel-harness doctor
+babel-harness setup --json
 ```
 
 `doctor` reports environment findings without a provider key. `setup --json`
@@ -44,61 +44,47 @@ line**. Check `node --version` and `babel-cli/package.json` `engines`.
   loaded only with explicit `BABEL_LEGACY_CLI_ENV=1` compatibility opt-in.
 - Wrong provider for the route: choose the provider whose credential you
   configured, enable a qualified model, and save it as the default. A saved
-  key's presence does not prove authentication. Verify source CLI setup with
-  `node .\babel-cli\dist\index.js models ping --json` (requires a configured
+  key's presence does not prove authentication. Verify CLI setup with
+  `babel-harness models ping --json` (requires a configured
   provider).
 - Read the actual provider error: invalid credentials, insufficient balance,
   inaccessible models and provider outages require different fixes. Desktop
   retains the error instead of substituting another provider. Plan and Deep
   currently require OpenRouter; select Chat for other Desktop providers.
 
-### Execution blocked / "fail-closed" without Docker
+### Execution blocked without Docker
 
-This is expected behavior, not a bug to route around. The default `safe_repo`
-profile requires Docker isolation and a configured sandbox image
-(`BABEL_BENCHMARK_DOCKER_IMAGE`). Without them, shell execution fails closed.
-
-In Desktop **Setup**, start Docker Desktop with Linux containers, then choose
-**Prepare recommended image** or validate an existing local image. Recheck setup
-after repairing Docker or restoring a removed image. Desktop and its installed
-CLI launcher share the verified image setting. Custom images must include the
-tools your project tests need; the recommended image provides Git, Node and npm.
-
-Your options, in order of preference:
-
-1. **Install/start Docker and configure the sandbox image**, keep `safe_repo`.
-2. **Keep `safe_repo` but explicitly allow host execution** with
-   `BABEL_ALLOW_HOST_FALLBACK=1` — an explicit escalation you choose, for code
-   you have reviewed.
-3. **`dev_local`** permits intrinsic inspection commands only; project-code
-   tests and builds are **denied without Docker isolation**. It is not a
-   workaround for blocked coding runs.
-
-There is no hidden flag that removes the isolation boundary, and this site
-will not suggest weakening it to make a tutorial succeed.
+Use `babel-harness doctor` to see the active profile. Ordinary Chat defaults
+to `host_native` and uses your OS permissions. A session using `safe_repo`
+requires a Docker daemon and a usable `BABEL_BENCHMARK_DOCKER_IMAGE`.
+Review the image tools and ensure they include your project’s runtime.
+Resumed sessions can retain an older profile. Keep the isolation boundary
+when the project requires it. See [execution profiles](/docs/safety/execution-profiles/).
 
 ### A session ended "unverified"
 
-An unverified-patch outcome means changes exist but authoritative verification
-did not substantively run. Run the project's checks yourself and read
-[Verification](/docs/verification/overview/) for what the outcome labels mean.
+Inspect the diff first. Compare the command, exit status, executed test count
+and assertions with the requested behavior. A process can succeed without
+reporting any test count. A passing test may cover only part of the request.
+If an example is missing, reproduce it on the old code and check the same example
+on the repair. Avoid repeating a one-time action just to collect another receipt.
 
 ### The TUI does not have /undo
 
 Recovery is intentionally split: use `/checkpoint` and `/restore` inside a
-session, or `node .\babel-cli\dist\index.js undo` from the CLI.
+session, or `babel-harness undo` from the CLI.
 
 ## Where to inspect further
 
-- Session state and resume: `node .\babel-cli\dist\index.js resume`
+- Session state and resume: `babel-harness resume`
 - The run's tool activity and approvals: the TUI transcript itself
 - Deeper runtime reference: the
   [Babel repository docs](https://github.com/gthgomez/Babel/tree/main/docs)
 
 <DocsSourceNote
   pageType="guide"
-  sourceRevision="abc05bb482085d31bb71eb5a159dd3fa5f2c78ac"
-  reviewedAt="2026-10-14"
+  sourceRevision="1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8"
+  reviewedAt="2026-12-12"
   sourcePaths={["docs/CLI_QUICKSTART.md", "babel-cli/src/config/executionProfiles.ts", "babel-cli/src/config/benchmarkContainer.ts"]}
   interfaces={["CLI", "TUI"]}
   prerequisites={["Quickstart"]}

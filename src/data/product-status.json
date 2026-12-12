@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/gthgomez/Babel",
-  "sourceRevision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-  "reviewedAt": "2026-10-14",
+  "sourceRevision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+  "reviewedAt": "2026-12-12",
   "features": [
     {
       "id": "chat",
@@ -16,7 +16,7 @@
       ],
       "evidenceIds": [
         "src-chat-entrypoint",
-        "release-v013"
+        "current-release"
       ]
     },
     {
@@ -31,7 +31,7 @@
       ],
       "evidenceIds": [
         "src-plan-entrypoint",
-        "release-v013"
+        "current-release"
       ]
     },
     {
@@ -46,7 +46,7 @@
       ],
       "evidenceIds": [
         "src-deep-entrypoint",
-        "release-v013"
+        "current-release"
       ]
     },
     {
@@ -54,47 +54,47 @@
       "label": "Doctor environment checks",
       "availability": "released",
       "qualification": "source_inspected",
-      "scope": "babel doctor reports environment prerequisites (runtime, providers, Docker).",
+      "scope": "babel-harness doctor reports environment prerequisites including the runtime, providers and Docker.",
       "limitations": [
         "Output is diagnostic; a clean doctor report is not a coding-reliability score."
       ],
       "evidenceIds": [
         "src-doctor-entrypoint",
-        "release-v013"
+        "current-release"
       ]
     },
     {
       "id": "desktop",
       "label": "Desktop harness",
       "availability": "released",
-      "qualification": "scoped_checks",
-      "scope": "Windows Desktop bundles the real Babel CLI with provider credentials, enabled/default model selection, project files, approvals, persisted history and verified sandbox setup.",
+      "qualification": "source_inspected",
+      "scope": "Windows and Linux x64 packages include the CLI and Node runtime. Use Desktop to set up a provider, choose a model, open a project and review tool activity.",
       "limitations": [
-        "Windows packages are unsigned; checksums verify bytes, not publisher identity.",
-        "Automatic Desktop updates are unavailable.",
-        "Active model-task shutdown on quit and cross-version profile migration remain unqualified.",
-        "Plan and Deep currently require OpenRouter; other Desktop providers offer Chat."
+        "Packages are unsigned. Checksums confirm file contents but cannot establish publisher identity.",
+        "Updates are manual. There is no macOS Desktop package."
       ],
       "evidenceIds": [
         "src-desktop-readme",
         "src-desktop-install-windows",
-        "release-v013",
-        "desktop-ci-v013"
+        "current-release",
+        "src-desktop-linux",
+        "src-release-notes"
       ]
     },
     {
       "id": "execution-profiles",
       "label": "Execution profiles",
       "availability": "released",
-      "qualification": "scoped_checks",
-      "scope": "Profile policy (safe_repo default with Docker isolation, dev_local, and others) is implemented and covered by enforcement tests.",
+      "qualification": "source_inspected",
+      "scope": "Ordinary Chat runs directly on the host by default. Select safe_repo for Docker isolation or dev_local for command inspection.",
       "limitations": [
-        "The default safe_repo profile fail-closes without Docker.",
-        "dev_local permits intrinsic inspection commands only; project-code tests/builds are denied without isolation."
+        "host_native uses your OS permissions. Only run trusted projects.",
+        "safe_repo requires a Docker daemon and configured image. dev_local blocks project tests and builds."
       ],
       "evidenceIds": [
         "src-execution-profiles",
-        "release-v013"
+        "current-release",
+        "src-readme-install"
       ]
     },
     {
@@ -108,21 +108,27 @@
       ],
       "evidenceIds": [
         "src-status-doc",
-        "release-v013"
+        "current-release"
       ]
     },
     {
       "id": "coding-loop-reliability",
-      "label": "Ordinary coding-loop reliability",
-      "availability": "planned",
-      "qualification": "not_qualified",
-      "scope": "Everyday repository work reliability is explicitly under active qualification upstream.",
+      "label": "Edit, test and repair",
+      "availability": "released",
+      "qualification": "source_inspected",
+      "scope": "Babel can run a project check after an edit, use a failure to guide a repair and report what remains unverified.",
       "limitations": [
-        "No general reliability claim is made or implied anywhere on this site.",
-        "Scoped test passes are not a live-model quality score."
+        "Automatic fallback checks use a private snapshot for eligible self-contained Node projects on non-Windows hosts. Windows uses the standard tool path.",
+        "A passing command covers only the checks it ran. Review the patch against the full request.",
+        "Provider cutoffs, unavailable tools and missing tests can leave a patch unverified."
       ],
       "evidenceIds": [
-        "src-status-doc"
+        "src-check-follow-up",
+        "src-readme-install",
+        "current-release",
+        "src-missing-local-check",
+        "src-host-check",
+        "src-release-notes"
       ]
     }
   ],
@@ -132,7 +138,7 @@
       "kind": "source",
       "label": "Source checkout (clone + build)",
       "availability": "available",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
       "signingState": "not_applicable",
       "evidenceIds": [
         "src-readme-install"
@@ -141,57 +147,61 @@
     {
       "id": "npm-package",
       "kind": "npm",
-      "label": "npm registry package (babel-harness)",
-      "availability": "not_available",
-      "reason": "No npm registry package is published. Release v0.1.3 attaches a CLI tarball for reproducibility; the Windows installer bundles the CLI and Node runtime. Clone + build remains available for source users.",
+      "label": "npm CLI (babel-harness)",
+      "availability": "available",
+      "version": "v0.4.0",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "assetUrl": "https://registry.npmjs.org/babel-harness/-/babel-harness-0.4.0.tgz",
+      "checksum": "sha256:127b722dff0613c10a7e1a9158e5aace0b86894a13e22f763128ce18b22537bb",
       "signingState": "not_applicable",
       "evidenceIds": [
-        "release-v013",
+        "current-release",
         "npm-publish-workflow"
-      ]
-    },
-    {
-      "id": "desktop-windows-portable",
-      "kind": "portable",
-      "label": "Windows x64 portable (Desktop + CLI)",
-      "availability": "available",
-      "version": "v0.1.3",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "assetUrl": "https://github.com/gthgomez/Babel/releases/download/v0.1.3/Babel-Desktop-0.1.3-win-x64.zip",
-      "checksum": "sha256:ebf2c6c928121a03c5d21364fbff636586ea80c7ce562ab14fe6b685ff752b9a",
-      "signingState": "unsigned",
-      "evidenceIds": [
-        "release-v013",
-        "desktop-ci-v013",
-        "src-desktop-install-windows"
       ]
     },
     {
       "id": "desktop-windows-setup",
       "kind": "installer",
-      "label": "Windows x64 installer (Desktop + CLI)",
+      "label": "Windows x64 Setup",
       "availability": "available",
-      "version": "v0.1.3",
+      "version": "v0.4.0",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "assetUrl": "https://github.com/gthgomez/Babel/releases/download/v0.4.0/Babel-Desktop-Setup-0.4.0-win-x64.exe",
+      "checksum": "sha256:a972ad3d9b21211572c83429497ac31405558e8d9427c4c9e7a5e787908b820e",
       "signingState": "unsigned",
       "evidenceIds": [
-        "release-v013",
-        "desktop-ci-v013",
+        "current-release",
         "src-desktop-install-windows"
-      ],
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "assetUrl": "https://github.com/gthgomez/Babel/releases/download/v0.1.3/Babel-Desktop-Setup-0.1.3-win-x64.exe",
-      "checksum": "sha256:2cc94aee338edfa34059ad02aa508cd92062051741bff2eb8e7cec42b7aeffe1"
+      ]
     },
     {
-      "id": "github-release-v0.1.0",
-      "kind": "installer",
-      "label": "GitHub release v0.1.0",
-      "availability": "not_available",
-      "version": "v0.1.0",
-      "reason": "Release v0.1.0 (2026-07-23) is a source tag only — it carries no downloadable assets.",
-      "signingState": "not_applicable",
+      "id": "desktop-windows-portable",
+      "kind": "portable",
+      "label": "Windows x64 portable ZIP",
+      "availability": "available",
+      "version": "v0.4.0",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "assetUrl": "https://github.com/gthgomez/Babel/releases/download/v0.4.0/Babel-Desktop-0.4.0-win-x64.zip",
+      "checksum": "sha256:d6043fdecd8ba26792272b3dd3519f3b9fe6df7de27dcdb476f944adfba87d45",
+      "signingState": "unsigned",
       "evidenceIds": [
-        "release-v010"
+        "current-release",
+        "src-desktop-install-windows"
+      ]
+    },
+    {
+      "id": "desktop-linux-appimage",
+      "kind": "portable",
+      "label": "Linux x64 AppImage",
+      "availability": "available",
+      "version": "v0.4.0",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "assetUrl": "https://github.com/gthgomez/Babel/releases/download/v0.4.0/Babel-Desktop-0.4.0-linux-x64.AppImage",
+      "checksum": "sha256:0be78ae187dc42e67c91842a25e1884a4238bc358ad12d08fbf2dad29182492f",
+      "signingState": "unsigned",
+      "evidenceIds": [
+        "current-release",
+        "src-desktop-linux"
       ]
     }
   ],
@@ -199,74 +209,74 @@
     {
       "id": "src-readme-install",
       "kind": "source",
-      "url": "https://github.com/gthgomez/Babel/blob/abc05bb482085d31bb71eb5a159dd3fa5f2c78ac/README.md",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "observationDate": "2026-10-14",
-      "supports": "Source-only install path (clone + build) and its documented commands."
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/README.md",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
+      "supports": "CLI installation with npm and build instructions for source users."
     },
     {
       "id": "src-chat-entrypoint",
       "kind": "source",
-      "url": "https://github.com/gthgomez/Babel/blob/abc05bb482085d31bb71eb5a159dd3fa5f2c78ac/docs/CHAT_MODE.md",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "observationDate": "2026-10-14",
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/docs/CHAT_MODE.md",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
       "supports": "Chat mode entrypoint and documented behavior surface."
     },
     {
       "id": "src-plan-entrypoint",
       "kind": "source",
-      "url": "https://github.com/gthgomez/Babel/blob/abc05bb482085d31bb71eb5a159dd3fa5f2c78ac/START_HERE.md",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "observationDate": "2026-10-14",
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/START_HERE.md",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
       "supports": "Plan mode entrypoint documented in the product start-here guide."
     },
     {
       "id": "src-deep-entrypoint",
       "kind": "source",
-      "url": "https://github.com/gthgomez/Babel/blob/abc05bb482085d31bb71eb5a159dd3fa5f2c78ac/START_HERE.md",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "observationDate": "2026-10-14",
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/START_HERE.md",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
       "supports": "Deep mode entrypoint documented in the product start-here guide."
     },
     {
       "id": "src-doctor-entrypoint",
       "kind": "source",
-      "url": "https://github.com/gthgomez/Babel/blob/abc05bb482085d31bb71eb5a159dd3fa5f2c78ac/docs/CLI_QUICKSTART.md",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "observationDate": "2026-10-14",
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/docs/CLI_QUICKSTART.md",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
       "supports": "Doctor command documented with its diagnostic scope."
     },
     {
       "id": "src-desktop-readme",
       "kind": "source",
-      "url": "https://github.com/gthgomez/Babel/blob/abc05bb482085d31bb71eb5a159dd3fa5f2c78ac/babel-desktop/README.md",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "observationDate": "2026-10-14",
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/babel-desktop/README.md",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
       "supports": "Desktop startup, qualified provider/model setup, real CLI execution and explicit distribution limits."
     },
     {
       "id": "src-desktop-install-windows",
       "kind": "source",
-      "url": "https://github.com/gthgomez/Babel/blob/abc05bb482085d31bb71eb5a159dd3fa5f2c78ac/babel-desktop/docs/INSTALL-WINDOWS.md",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "observationDate": "2026-10-14",
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/babel-desktop/docs/INSTALL-WINDOWS.md",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
       "supports": "Per-user Setup installation, Start Menu/uninstall entries, rollback, private credential defaults and unsigned/update/profile limits."
     },
     {
       "id": "src-execution-profiles",
       "kind": "source",
-      "url": "https://github.com/gthgomez/Babel/blob/abc05bb482085d31bb71eb5a159dd3fa5f2c78ac/babel-cli/src/config/executionProfiles.ts",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "observationDate": "2026-10-14",
-      "supports": "Execution profile policy definitions, including dev_local's inspection-only scope."
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/babel-cli/src/config/executionProfiles.ts",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
+      "supports": "Execution profile definitions and command boundaries."
     },
     {
       "id": "src-status-doc",
       "kind": "source",
-      "url": "https://github.com/gthgomez/Babel/blob/abc05bb482085d31bb71eb5a159dd3fa5f2c78ac/docs/STATUS.md",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "observationDate": "2026-10-14",
-      "supports": "Upstream status: availability vs qualification separation, MCP inspection entrypoint, active-qualification statement, no published npm package."
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/docs/STATUS.md",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
+      "supports": "Product status, MCP inspection and limits on reliability claims."
     },
     {
       "id": "release-v010",
@@ -286,18 +296,18 @@
     {
       "id": "release-portable-workflow",
       "kind": "source",
-      "url": "https://github.com/gthgomez/Babel/blob/abc05bb482085d31bb71eb5a159dd3fa5f2c78ac/.github/workflows/release.yml",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "observationDate": "2026-10-14",
-      "supports": "The frozen annotated-tag workflow builds the portable ZIP and per-user Setup.exe with checksums and provenance, then creates a draft release. Publishing is a separate authorized promotion."
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/.github/workflows/release.yml",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
+      "supports": "Windows and Linux Desktop packaging, release assets and draft creation."
     },
     {
       "id": "npm-publish-workflow",
       "kind": "source",
-      "url": "https://github.com/gthgomez/Babel/blob/abc05bb482085d31bb71eb5a159dd3fa5f2c78ac/.github/workflows/publish-npm.yml",
-      "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
-      "observationDate": "2026-10-14",
-      "supports": "npm registry publishing exists only as a separate, owner-authorized workflow added after v0.1.1; it has not produced a published registry package."
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/.github/workflows/publish-npm.yml",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
+      "supports": "Separate promotion workflow for the CLI package."
     },
     {
       "id": "release-v013",
@@ -314,6 +324,54 @@
       "revision": "abc05bb482085d31bb71eb5a159dd3fa5f2c78ac",
       "observationDate": "2026-10-14",
       "supports": "Post-merge CI passed on the pinned source, including installer lifecycle and installed-consumer checks. One Windows npm reinstall timed out, then passed unchanged on the failed-job retry. These scoped checks do not establish general live-model coding reliability."
+    },
+    {
+      "id": "src-desktop-linux",
+      "kind": "source",
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/babel-desktop/docs/INSTALL-LINUX.md",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
+      "supports": "Linux AppImage installation and troubleshooting."
+    },
+    {
+      "id": "src-check-follow-up",
+      "kind": "source",
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/babel-cli/src/agent/check-follow-up.ts",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
+      "supports": "How Babel points to a missing check and describes unresolved behavior."
+    },
+    {
+      "id": "current-release",
+      "kind": "release",
+      "url": "https://github.com/gthgomez/Babel/releases/tag/v0.4.0",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
+      "supports": "Published Desktop assets for Windows and Linux and the CLI archive used for npm."
+    },
+    {
+      "id": "src-missing-local-check",
+      "kind": "source",
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/babel-cli/src/agent/missing-local-check.ts",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
+      "supports": "Eligibility rules for starting an omitted local check."
+    },
+    {
+      "id": "src-host-check",
+      "kind": "source",
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/babel-cli/src/sandboxHostCheck.ts",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
+      "supports": "Platform and toolchain limits on automatic Node checks."
+    },
+    {
+      "id": "src-release-notes",
+      "kind": "source",
+      "url": "https://github.com/gthgomez/Babel/blob/1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8/CHANGELOG.md",
+      "revision": "1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8",
+      "observationDate": "2026-12-12",
+      "supports": "Coding-loop changes and the Electron security update."
     }
   ]
 }

@@ -3,8 +3,8 @@ title: Sessions and recovery
 description: Resume, checkpoints, and CLI undo — including the intentional split between TUI commands and CLI recovery.
 slug: docs/using-babel/sessions-and-recovery
 pageType: reference
-sourceRevision: abc05bb482085d31bb71eb5a159dd3fa5f2c78ac
-reviewedAt: 2026-10-14
+sourceRevision: 1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8
+reviewedAt: 2026-12-12
 interfaces:
   - TUI
   - CLI
@@ -21,7 +21,7 @@ import DocsSourceNote from "../../../components/DocsSourceNote.astro";
 ## Continuing earlier conversations
 
 ```powershell
-node .\babel-cli\dist\index.js resume
+babel-harness resume
 ```
 
 Inside a session, `/resume` continues a persisted conversation. Session state
@@ -37,7 +37,7 @@ is local to your machine.
 ## Undo (CLI only)
 
 ```powershell
-node .\babel-cli\dist\index.js undo
+babel-harness undo
 ```
 
 `undo` restores the last checkpoint. **The TUI has no `/undo` command** — this
@@ -54,8 +54,8 @@ prose) that suggests typing `/undo` inside a session; use `/checkpoint` and
 
 <DocsSourceNote
   pageType="reference"
-  sourceRevision="abc05bb482085d31bb71eb5a159dd3fa5f2c78ac"
-  reviewedAt="2026-10-14"
+  sourceRevision="1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8"
+  reviewedAt="2026-12-12"
   sourcePaths={["START_HERE.md", "docs/CLI_QUICKSTART.md", "docs/CHAT_MODE.md"]}
   interfaces={["TUI", "CLI"]}
   prerequisites={["Quickstart"]}

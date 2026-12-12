@@ -3,8 +3,8 @@ title: Models and providers
 description: How Babel discovers provider credentials, which providers are documented, and what stays local.
 slug: docs/configuration/models-and-providers
 pageType: guide
-sourceRevision: abc05bb482085d31bb71eb5a159dd3fa5f2c78ac
-reviewedAt: 2026-10-14
+sourceRevision: 1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8
+reviewedAt: 2026-12-12
 interfaces:
   - CLI
   - TUI
@@ -26,16 +26,11 @@ include model inference and does not host your credentials.
 
 ## Where credentials live
 
-- Desktop: use **Providers and models** to save a key in the private Desktop
-  profile's `engine/config/.env` by default. This plaintext file is not an OS
-  keychain. Project storage is an explicit opt-in requiring an untracked,
-  Git-ignored `.env` in the selected project.
-- Source CLI: create `~/.babel/config/.env` (Windows:
-  `%USERPROFILE%\.babel\config\.env`) using the blank example configuration.
-  On macOS/Linux, restrict it with `chmod 600 ~/.babel/config/.env`.
-  `BABEL_CONFIG_DIR` selects an explicit configuration directory.
-- **Shell/CI environment variables take precedence**. The old
-  `babel-cli/.env` path requires `BABEL_LEGACY_CLI_ENV=1` compatibility opt-in.
+- Desktop uses Electron OS protection for new private credentials.
+  Legacy files remain until you migrate and clean them up. Project storage
+  uses a plaintext, untracked, Git-ignored file. Prefer private storage.
+- CLI users can run `babel-harness setup` to select a provider and enter its
+  key in a masked prompt. Restrict access to `~/.babel/config/.env`.
 
 Never commit a populated `.env`, paste keys into chat, or share the file.
 
@@ -62,7 +57,7 @@ configuration for source-only routes and advanced settings.
 ## Verify a provider
 
 ```powershell
-node .\babel-cli\dist\index.js models ping --json
+babel-harness models ping --json
 ```
 
 `models ping` needs a configured provider; skip it on the no-key inspect path.
@@ -77,9 +72,9 @@ node .\babel-cli\dist\index.js models ping --json
 
 <DocsSourceNote
   pageType="guide"
-  sourceRevision="abc05bb482085d31bb71eb5a159dd3fa5f2c78ac"
-  reviewedAt="2026-10-14"
-  sourcePaths={["babel-cli/.env.example", "docs/CLI_QUICKSTART.md", "babel-desktop/README.md", "babel-desktop/native/provider-routing.mjs"]}
+  sourceRevision="1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8"
+  reviewedAt="2026-12-12"
+  sourcePaths={["babel-cli/.env.example", "docs/CLI_QUICKSTART.md", "babel-cli/src/config/executionProfiles.ts", "babel-desktop/README.md", "babel-desktop/native/provider-routing.mjs"]}
   interfaces={["CLI", "TUI", "Desktop"]}
   prerequisites={["Install Babel"]}
 />

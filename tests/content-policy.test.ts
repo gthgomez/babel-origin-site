@@ -104,7 +104,7 @@ describe("snapshot data stays internally consistent", () => {
       readFileSync(resolve(root, "src/data/product-status.json"), "utf8")
     );
     data.distributions = data.distributions.map((d: Record<string, unknown>) =>
-      d.kind === "npm" ? { ...d, availability: "available" } : d
+      d.kind === "npm" ? { ...d, availability: "available", checksum: undefined } : d
     );
     expect(() => parseProductSnapshot(data)).toThrow(ProductContentError);
   });
@@ -136,6 +136,13 @@ describe("reviewed snapshot and guide pins stay consistent", () => {
       const rel = file.slice(root.length + 1);
       const prop = text.match(/sourceRevision="([0-9a-f]{40})"/);
       const reviewed = text.match(/reviewedAt="(\d{4}-\d{2}-\d{2})"/);
+      if (file.endsWith(".mdx")) {
+        expect(prop, rel).toBeTruthy();
+        expect(reviewed, rel).toBeTruthy();
+        const paths = text.match(/sourcePaths:\n((?:  - .*\n)+)/)?.[1].trim().split("\n").map(line => line.trim().slice(2));
+        const note = JSON.parse(text.match(/sourcePaths=\{(\[.*?\])\}/)?.[1] ?? "null");
+        expect(note, rel).toEqual(paths);
+      }
       if (prop) {
         propCount++;
         expect(prop[1], `${rel} DocsSourceNote sourceRevision`).toBe(snapshot.sourceRevision);
@@ -154,6 +161,8 @@ describe("reviewed snapshot and guide pins stay consistent", () => {
       /no Desktop download is published/i,
       /no published Desktop download/i,
       /No npm package or public binary/i,
+      /no published npm package|not published as an npm package/i,
+      /default [`*]*safe_repo|safe_repo[`*]* \(default\)/i,
     ];
     for (const file of publicSurface) {
       const text = readFileSync(file, "utf8");

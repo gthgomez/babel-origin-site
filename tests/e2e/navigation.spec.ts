@@ -86,5 +86,6 @@ test("browser Back and Forward restore navigation", async ({ page }) => {
   await page.goForward();
   await expect(page).toHaveURL(/\/download\/?$/);
   // The destination re-renders (not a blank history entry).
-  await expect(page.locator("main")).toContainText(/Install Babel Desktop/i);
+  await expect(page.getByRole("heading", {name:"Download Desktop"})).toBeVisible();
+  await expect(page.getByRole("heading", {name:"Install the CLI"})).toBeVisible();
 });

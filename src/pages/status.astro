@@ -62,7 +62,7 @@ const SIGNING: Record<string, string> = {
           </ul>
         </div>
         <div class="status-meta">
-          <FeatureStatus snapshot={snapshot} ids={[feature.id]} />
+          <FeatureStatus snapshot={snapshot} ids={[feature.id]} compact />
           {feature.evidence.map((e) => (
             <p class="status-evidence">
               <a href={e!.url}>evidence: {e!.id}</a> — {e!.supports}
@@ -119,6 +119,7 @@ const SIGNING: Record<string, string> = {
 <style>
   .status-row {
     display: grid;
+    overflow-wrap: anywhere;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     gap: 24px;
     border-top: 1px solid var(--border);
@@ -137,7 +138,7 @@ const SIGNING: Record<string, string> = {
   }
   @media (max-width: 800px) {
     .status-row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

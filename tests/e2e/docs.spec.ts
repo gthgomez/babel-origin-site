@@ -69,7 +69,7 @@ test.describe("documentation integrity", () => {
     // Step 1 must not require a key; the doctor command appears before any
     // credential mention of an actual key value.
     const doctorIdx = body!.indexOf("doctor");
-    const keyIdx = body!.toLowerCase().indexOf("copy-item");
+    const keyIdx = body!.toLowerCase().indexOf("babel-harness setup");
     expect(doctorIdx).toBeGreaterThanOrEqual(0);
     expect(keyIdx).toBeGreaterThan(doctorIdx);
   });

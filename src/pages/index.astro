@@ -13,7 +13,8 @@ const snapshot = parseProductSnapshot(snapshotData);
   .proof-preview {
     margin: 0;
     padding: 16px;
-    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     font-size: 0.85rem;
     line-height: 1.6;
   }
@@ -25,38 +26,38 @@ const snapshot = parseProductSnapshot(snapshotData);
 >
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">Babel Harness · Pre-1.0</p>
+      <p class="eyebrow">Babel Harness · <a href="/changelog/">{snapshot.distributions.find(d => d.kind === "npm")?.version}</a></p>
       <h1>A coding agent that shows its work.</h1>
-      <p class="hero-tagline">Run. Verify. Understand.</p>
+      <p class="hero-tagline">From a failing test to a reviewed patch.</p>
       <p class="lede">
-        A local coding agent with inspectable instructions, explicit permissions,
-        and visible verification results. Start with Chat; use Plan or Deep when
-        you need more structure.
+        Give Babel a task in your project. It can read related files, edit code,
+        run local checks and use a failure to guide the next repair.
       </p>
       <div class="actions" aria-label="Primary actions">
         <a class="button primary" href="/docs/getting-started/quickstart">Get started</a>
         <a class="button secondary" href="https://github.com/gthgomez/Babel">View GitHub</a>
       </div>
       <p class="maturity-note">
-        Ordinary coding-loop reliability is under active qualification — see
-        <a href="/status/">status</a>. These are product positioning statements,
-        not proof that every edit has been independently verified.
+        <a href="/download/">Install the CLI or Desktop</a>. Ordinary Chat uses
+        your OS permissions. Review <a href="/docs/safety/execution-profiles/">execution profiles</a>
+        before running unfamiliar code.
       </p>
     </div>
     <figure class="terminal-figure" id="proof">
       <pre class="proof-preview">You
-  Fix the failing webhook retry test.
+  Fix the broken team export.
 
 Babel
-  ▸ Read src/webhooks/handler.ts
-  ▸ Edited src/webhooks/handler.ts
-  ▸ npm test -- webhook
-  ✓ 18 passed
+  ▸ Reproduced 2 test failures
+  ▸ Edited 3 source files
+  ▸ Added a regression test
+  ✓ npm test · 3 passed
 
-  Completed · 1 file changed · verified</pre>
+  UNVERIFIED_PATCH
+  Review which roles can see each field.</pre>
       <figcaption>
-        <span class="reference-label">Reference preview</span> — an illustrative
-        walkthrough, not a live run. See the <a href="/tour/">product tour</a>.
+        <span class="reference-label">Reference preview</span> · Adapted from an offline
+        exercise in a sample project. <a href="/docs/getting-started/first-coding-task/">Explore the repair</a>.
       </figcaption>
     </figure>
   </section>
@@ -68,8 +69,8 @@ Babel
     </div>
     <div class="card-grid">
       <article class="card"><h3>Inspect</h3><p>Read the repo, the applicable instructions, and the permission boundary before anything moves.</p></article>
-      <article class="card"><h3>Change</h3><p>Make the smallest correct change inside the approved scope.</p></article>
-      <article class="card"><h3>Check</h3><p>Run the strongest practical check for the touched surface.</p></article>
+      <article class="card"><h3>Change</h3><p>Update the files the task needs and preserve unrelated edits.</p></article>
+      <article class="card"><h3>Check</h3><p>Run an eligible project check, inspect failures and retest the repair.</p></article>
       <article class="card"><h3>Review evidence</h3><p>See what was run, what passed, and what remains unverified.</p></article>
     </div>
   </section>
@@ -77,21 +78,21 @@ Babel
   <section id="limits" class="band">
     <div class="section-heading">
       <p class="eyebrow">Modes</p>
-      <h2>Chat first; more structure when you need it</h2>
+      <h2>Pick a mode for your task</h2>
     </div>
     <div class="card-grid">
       <article class="card primary-mode">
         <span class="mode-badge">Daily default</span>
         <h3>Chat</h3>
-        <p>Everyday interaction with visible tool activity and approvals.</p>
+        <p>Work in the project with visible tools. Use <code>work --ask</code> for approval before edits.</p>
       </article>
       <article class="card">
         <h3>Plan</h3>
-        <p>Planning before mutation. Structured intent, without executing work.</p>
+        <p>Explore an approach and review the plan before making changes.</p>
       </article>
       <article class="card">
         <h3>Deep</h3>
-        <p>Additional workflow structure for bigger tasks — not a blanket reliability upgrade.</p>
+        <p>Use a structured review process for higher-risk tasks.</p>
       </article>
     </div>
   </section>
@@ -106,7 +107,7 @@ Babel
       See <a href="/status/">status</a> for the full capability snapshot with
       evidence links, and the
       <a href={`https://github.com/gthgomez/Babel/blob/${snapshot.sourceRevision}/README.md`}>product source</a>
-      for the pinned revision behind this summary. Published Windows downloads,
+      for the pinned revision behind this summary. Published CLI and Desktop downloads,
       checksums and signing status are listed on
       <a href="/download/">Get Babel</a>.
     </p>

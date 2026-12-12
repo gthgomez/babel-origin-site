@@ -6,7 +6,7 @@ import snapshotData from "../data/product-status.json";
 
 const snapshot = parseProductSnapshot(snapshotData);
 const others = snapshot.distributions.filter((d) => d.kind !== "source");
-const installer = others.find(d => d.id === "desktop-windows-setup" && d.availability === "available");
+const cli = others.find(d => d.kind === "npm" && d.availability === "available");
 const AVAILABILITY: Record<string, string> = {
   available: "Available",
   not_available: "Not available",
@@ -15,40 +15,37 @@ const AVAILABILITY: Record<string, string> = {
 ---
 <MarketingLayout
   title="Get Babel — download"
-  description="Download Babel for Windows or build from source. Published assets include version, checksum, and signing status."
+  description="Install the npm CLI or download Desktop for Windows and Linux. Published assets include version, checksum, and signing status."
   canonicalPath="/download"
 >
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">Get Babel</p>
-      <h1>{installer ? "Install Babel Desktop." : "Install Babel from source."}</h1>
-      {installer ? <p class="lede">Download the Windows installer, run setup, open a project, and choose your provider and models. The installer includes the Babel CLI and Node runtime. Start Docker Desktop before running tasks.</p> : <p class="lede">Build Babel from source, or use an available Windows portable package listed below. Each published download includes its exact version, checksum and signing status.</p>}
-      <InstallActions snapshot={snapshot} />
-      <p class="fine-print">Babel has no published npm package. Use a published download below or build from source.</p>
-      {installer && <p><a href="/docs/interfaces/desktop/">Desktop setup guide</a> · Cloud providers require your API key and may charge for tasks.</p>}
-    </div>
+  <section class="band">
+    <p class="eyebrow">Babel Harness · {cli?.version}</p>
+    <h1>Install Babel</h1>
+    <p>Use the CLI on Windows, macOS or Linux. Desktop includes its own CLI and Node runtime.</p>
+    {cli?.version && <div class="terminal-install">
+      <h2>Install the CLI</h2>
+      <p>Use Node.js 22.19+ on the 22 line or 24.13.1+ on the 24 line.</p>
+      <pre class="install-commands"><code>{`npm install --global babel-harness@${cli.version.slice(1)}
+babel-harness --version
+babel-harness doctor`}</code></pre>
+      <p><a href="/docs/getting-started/quickstart/">Connect a provider</a> or
+        <a href="/docs/getting-started/install/"> build from source</a>.</p>
+    </div>}
+    <h2>Download Desktop</h2>
+    <p>Use Setup for a per-user Windows installation, the ZIP for a portable copy,
+       or the AppImage on Linux. <a href="/docs/interfaces/desktop/">Desktop setup guide</a></p>
+    <InstallActions snapshot={snapshot} />
+    <p>Ordinary Chat runs eligible commands with your OS permissions. Cloud providers
+       may charge for tasks. See <a href="/docs/safety/execution-profiles/">execution profiles</a>.</p>
   </section>
 
   <section class="band">
     <div class="section-heading">
-      <h2>Source installation</h2>
+      <p class="eyebrow">Release files</p>
+      <h2>Verify your download</h2>
     </div>
-    <p>
-      Requirements: Node.js 22.19+ (22.x line) or 24.13.1+ (24.x line), Git,
-      and — for model sessions — a provider key. Full steps in the
-      <a href="/docs/getting-started/install/">installation guide</a>:
-    </p>
-    <pre class="install-commands"><code>git clone https://github.com/gthgomez/Babel.git
-cd Babel
-npm --prefix ./babel-cli ci &amp;&amp; npm --prefix ./babel-cli run build
-node ./babel-cli/dist/index.js doctor</code></pre>
-  </section>
-
-  <section class="band">
-    <div class="section-heading">
-      <p class="eyebrow">Distribution status</p>
-      <h2>What is (and is not) published</h2>
-    </div>
+    <p>Compare the SHA-256 of your downloaded file with the matching digest below.
+      A matching checksum confirms the file contents. It does not identify the publisher.</p>
     <div class="card-grid">
       {others.map((dist) => (
         <article class="card">
@@ -58,12 +55,12 @@ node ./babel-cli/dist/index.js doctor</code></pre>
           <h3>{dist.label}</h3>
           {dist.version && <p><code>{dist.version}</code></p>}
           {dist.availability === "available" && dist.assetUrl && (
-            <p><a href={dist.assetUrl}>Download {dist.version ?? "published asset"} from GitHub</a></p>
+            <p><a href={dist.assetUrl}>{dist.kind === "npm" ? "npm package archive" : "Release file on GitHub"}</a></p>
           )}
           {dist.availability === "available" && dist.checksum && (
             <p class="checksum"><strong>Checksum:</strong> <code>{dist.checksum}</code></p>
           )}
-          <p>{dist.reason ?? ""}</p>
+          {dist.reason && <p>{dist.reason}</p>}
           {dist.signingState === "unsigned" && (
             <p><strong>Signing:</strong> unsigned.</p>
           )}
@@ -71,17 +68,20 @@ node ./babel-cli/dist/index.js doctor</code></pre>
       ))}
     </div>
     <p>
-      See <a href="/status/">status</a> for the evidence behind each record.
-      An available binary distribution is a real GitHub-hosted asset with a
-      disclosed checksum; for an unsigned Windows package, verify the SHA256
-      against the matching release checksum file before running it:
-      <code>.exe.sha256</code> for Setup.exe or <code>SHA256SUMS</code> for the ZIP.
+      <a href="/status/">View release evidence</a> or
+      <a href="/changelog/"> read the changelog</a>.
     </p>
   </section>
 </MarketingLayout>
 
 <style>
+  h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin: 0; }
+  .terminal-install { margin-block: 2rem; }
+  .card { min-width: 0; }
   .install-commands {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: 48rem;
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
