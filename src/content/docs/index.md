@@ -3,8 +3,8 @@ title: Babel Docs
 description: Start here — choose installation, daily use, troubleshooting, or deeper concepts.
 slug: docs
 pageType: concept
-sourceRevision: abc05bb482085d31bb71eb5a159dd3fa5f2c78ac
-reviewedAt: 2026-10-14
+sourceRevision: 1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8
+reviewedAt: 2026-12-12
 sourcePaths:
   - README.md
   - docs/STATUS.md
@@ -14,7 +14,7 @@ Babel is a local coding agent with inspectable instructions, explicit permission
 and visible verification results. This documentation is task-oriented: pick what
 you are trying to do.
 
-- **Install it** → [Windows Desktop downloads](/download/) or [build the CLI from source](/docs/getting-started/install/)
+- **Install it** → [Windows and Linux Desktop downloads](/download/) or [install the CLI with npm or from source](/docs/getting-started/install/)
 - **First run** → [Quickstart](/docs/getting-started/quickstart/)
 - **Something is broken** → [Troubleshooting](/docs/getting-started/troubleshooting/)
 - **Daily use** → [Chat](/docs/using-babel/chat/), [Plan](/docs/using-babel/plan/), [Deep](/docs/using-babel/deep/)

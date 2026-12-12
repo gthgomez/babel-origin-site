@@ -7,9 +7,10 @@ interface Props {
   snapshot: ProductSnapshot;
   /** Feature IDs to show, in order. Unknown IDs fail the build. */
   ids: string[];
+  compact?: boolean;
 }
 
-const { snapshot, ids } = Astro.props as { snapshot: ProductSnapshot; ids: string[] };
+const { snapshot, ids, compact } = Astro.props as Props;
 const AVAILABILITY_LABEL: Record<string, string> = {
   source_only: "In source",
   preview_available: "Preview",
@@ -35,7 +36,12 @@ const features = ids.map((id: string) => {
   return record;
 });
 ---
-<div class="card-grid">
+{compact ? features.map(feature => (
+  <p>
+    <span class={`status-pill ${feature.availability}`}>{AVAILABILITY_LABEL[feature.availability]}</span>
+    {" · "}{QUALIFICATION_LABEL[feature.qualification]}
+  </p>
+)) : <div class="card-grid">
   {features.map((feature: { id: string; label: string; availability: string; scope: string; limitations: string[]; qualification: string }) => (
     <article class="card">
       <span class={`status-pill ${feature.availability}`}>{AVAILABILITY_LABEL[feature.availability]}</span>
@@ -51,4 +57,4 @@ const features = ids.map((id: string) => {
       <p class="visually-hidden">Qualification: {QUALIFICATION_LABEL[feature.qualification]}</p>
     </article>
   ))}
-</div>
+</div>}

@@ -561,7 +561,7 @@ export function getInstallActions(snapshot: ProductSnapshot): InstallAction[] {
         // warning renders with its button rather than hiding it.
         warning:
           distribution.signingState === "unsigned"
-            ? "This bundle is unsigned — Windows may warn before you run it."
+            ? "Package is unsigned. Verify the checksum before opening."
             : null,
       });
     } else {

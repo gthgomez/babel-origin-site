@@ -3,8 +3,8 @@ title: Permissions and approvals
 description: How Babel asks before tools run, and where approval behavior is configured — without compliance promises.
 slug: docs/safety/permissions
 pageType: concept
-sourceRevision: abc05bb482085d31bb71eb5a159dd3fa5f2c78ac
-reviewedAt: 2026-10-14
+sourceRevision: 1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8
+reviewedAt: 2026-12-12
 interfaces:
   - TUI
   - CLI
@@ -15,9 +15,12 @@ sourcePaths:
 
 import DocsSourceNote from "../../../components/DocsSourceNote.astro";
 
-Babel's permission model is explicit rather than ambient: tools that affect
-your system or repository surface their activity, and mutating work happens
-under approval behavior you configure.
+In ordinary Chat, Babel can follow a task into related project files you did
+not mention. Eligible tools can run without a confirmation prompt.
+
+To require approval before mutating tools, start with
+`babel-harness work --ask "<task>"`. This changes how approval works.
+For Docker isolation, select [safe_repo](/docs/safety/execution-profiles/).
 
 ## What you will see
 
@@ -49,8 +52,8 @@ changing settings to confirm what is active.
 
 <DocsSourceNote
   pageType="concept"
-  sourceRevision="abc05bb482085d31bb71eb5a159dd3fa5f2c78ac"
-  reviewedAt="2026-10-14"
+  sourceRevision="1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8"
+  reviewedAt="2026-12-12"
   sourcePaths={["docs/CHAT_MODE.md", "babel-cli/src/agent/chatApproval.ts"]}
   interfaces={["TUI", "CLI"]}
 />

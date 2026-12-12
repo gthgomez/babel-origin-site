@@ -3,8 +3,8 @@ title: Chat
 description: The daily, default mode — a multi-turn conversational coding loop with visible tool activity and approvals.
 slug: docs/using-babel/chat
 pageType: guide
-sourceRevision: abc05bb482085d31bb71eb5a159dd3fa5f2c78ac
-reviewedAt: 2026-10-14
+sourceRevision: 1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8
+reviewedAt: 2026-12-12
 interfaces:
   - TUI
   - CLI
@@ -18,10 +18,10 @@ sourcePaths:
 
 import DocsSourceNote from "../../../components/DocsSourceNote.astro";
 
-Chat is the default mode of Babel: `babel "<task>"` starts a lightweight,
-multi-turn conversational coding loop with live tool access. It deliberately
-loads no orchestrator and no pipeline stages — the path of least resistance
-for daily coding.
+Chat is the default for `babel-harness work "<task>"`. In a trusted project
+Babel can inspect related files, edit them and run eligible checks. Ordinary
+Chat runs on the host under your OS account by default. Use
+`babel-harness work --ask "<task>"` to approve changes as you go.
 
 ## What a chat turn looks like
 
@@ -51,8 +51,8 @@ approval).
 The same engine runs non-interactively for CI and scripting:
 
 ```powershell
-node .\babel-cli\dist\index.js chat --headless "Summarize the failing test"
-node .\babel-cli\dist\index.js run "Summarize the failing test" --mode chat --headless
+babel-harness chat --headless "Summarize the failing test"
+babel-harness run "Summarize the failing test" --mode chat --headless
 ```
 
 Under headless/non-TTY runs, missing authoritative verification hard-blocks
@@ -74,8 +74,8 @@ task.
 
 <DocsSourceNote
   pageType="guide"
-  sourceRevision="abc05bb482085d31bb71eb5a159dd3fa5f2c78ac"
-  reviewedAt="2026-10-14"
+  sourceRevision="1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8"
+  reviewedAt="2026-12-12"
   sourcePaths={["docs/CHAT_MODE.md", "babel-cli/src/agent/chatEngine.ts", "babel-cli/src/agent/chatApproval.ts"]}
   interfaces={["TUI", "CLI"]}
   prerequisites={["Quickstart"]}

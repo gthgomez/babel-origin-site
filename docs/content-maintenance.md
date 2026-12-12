@@ -30,6 +30,24 @@ which pins one Babel revision and one disclosed content review date
 4. Run `npm run check && npm test && npm run build && npm run check:build`.
 5. Record the refresh in `docs/upstream-followups.md` or the PR description.
 
+## Refresh a published release
+
+Review the guides, feature scopes, signing status and source paths against
+the approved commit. Add a changelog entry with the GitHub publication date
+(UTC), release URL and full source revision. With the GitHub CLI installed,
+run this from the site repository root after both publications are public.
+
+```sh
+node scripts/sync-release.mjs vX.Y.Z <reviewed-full-commit>
+```
+
+The command confirms that the release tag resolves to that commit, verifies
+the Windows and Linux asset names and SHA-256 metadata, and compares the
+downloaded CLI archive with both npm integrity and GitHub's SHA-256 digest.
+It updates the snapshot, install commands and source notes. Review the diff
+before committing. Verify the Desktop downloads separately against the hashes.
+The command does not build, publish, merge or deploy anything.
+
 ## Rules that do not change
 
 - Availability ≠ qualification. Source presence is not a workflow score.

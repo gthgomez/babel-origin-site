@@ -53,11 +53,30 @@ const baseSnapshot = (): Record<string, unknown> => ({
 
 describe("parseProductSnapshot (seeded data)", () => {
   it("accepts the committed product snapshot", () => {
-    const parsed = parseProductSnapshot(snapshot, { today: "2026-10-14" });
+    const parsed = parseProductSnapshot(snapshot, { today: new Date().toISOString().slice(0, 10) });
     expect(parsed.features.length).toBeGreaterThan(0);
     expect(parsed.distributions.find((d) => d.kind === "npm")?.availability).toBe(
-      "not_available"
+      "available"
     );
+  });
+
+  it("pins every current download to the same release as the guides", () => {
+    const parsed = parseProductSnapshot(snapshot);
+    const release = changelog.find((entry) => entry.category === "release")!;
+    const tag = release.sourceUrl.split("/").at(-1)!;
+    expect(parsed.sourceRevision).toBe(release.revision);
+    const assets = parsed.distributions.filter(d => d.kind !== "source" && d.availability === "available");
+    expect(assets.map(a => a.id).sort()).toEqual([
+      "desktop-linux-appimage", "desktop-windows-portable", "desktop-windows-setup", "npm-package",
+    ]);
+    for (const asset of assets) {
+      expect(asset.version).toBe(tag);
+      expect(asset.checksum).toMatch(/^sha256:(?!0{64}$)[a-f0-9]{64}$/);
+      expect(asset.revision).toBe(release.revision);
+      expect(asset.assetUrl).toMatch(asset.kind === "npm"
+        ? `https://registry.npmjs.org/babel-harness/-/babel-harness-${tag.slice(1)}.tgz`
+        : `${parsed.repository}/releases/download/${tag}/`);
+    }
   });
 
   it("accepts the committed changelog entries", () => {

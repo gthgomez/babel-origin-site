@@ -3,90 +3,86 @@ title: Desktop
 description: Install Babel Desktop, connect a project, configure a provider and models, and run the bundled CLI harness.
 slug: docs/interfaces/desktop
 pageType: reference
-sourceRevision: abc05bb482085d31bb71eb5a159dd3fa5f2c78ac
-reviewedAt: 2026-10-14
+sourceRevision: 1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8
+reviewedAt: 2026-12-12
 interfaces:
   - Desktop
 prerequisites:
-  - Windows x64
+  - Windows x64 or Linux x64
 sourcePaths:
-  - babel-desktop/README.md
+  - README.md
   - babel-desktop/docs/INSTALL-WINDOWS.md
+  - babel-desktop/docs/INSTALL-LINUX.md
 ---
 
 import DocsSourceNote from "../../../components/DocsSourceNote.astro";
 
-Babel Desktop is an Electron visual shell for the Babel Harness. The real
-work still runs the Babel CLI underneath; Desktop is the window around it.
+## Get the right package
 
-## Install and set up
+[Get Babel](/download/) lists checksums and signing status for Windows x64
+Setup, the Windows portable ZIP and the Linux x64 AppImage. Each bundles
+the CLI and Node. Check the SHA-256 digest before running a download.
 
-Use [Get Babel](/download/) for the currently published Windows x64 assets
-and their SHA256 checksums. The per-user Setup.exe installs Babel Desktop,
-adds a Start Menu shortcut and an Installed apps uninstall entry, and stages
-upgrades with rollback. The portable ZIP is an alternative: extract the
-entire archive before opening **Babel Desktop.exe**.
+## Verify the file
 
-1. Open a project and start Docker Desktop with Linux containers for the default
-   `safe_repo` profile.
-2. In **Setup**, choose **Prepare recommended image**. Babel downloads a pinned
-   Linux amd64 image with shell, Git, Node 24 and npm, then verifies it. This may
-   take several minutes. For a custom toolchain, expand **Use an existing local
-   image** and choose **Validate and use image**. Other languages or project tools
-   may require a custom image. The exact verified image is saved for both Desktop
-   and **Babel Harness.cmd**.
-3. Open **Providers and models**, select your provider, and enter its API key.
-   Leave the key blank when keeping a saved credential. Local Ollama requires
-   a running local server and no cloud key.
-4. Enable the models you want available, choose a default, and save. Catalog
-   refresh shows routes qualified by the CLI; Ollama refresh discovers locally
-   installed models.
-5. Send a task in Chat. Desktop invokes the bundled CLI and displays its real
-   responses, tool activity, approvals and result. Plan and Deep currently
-   require OpenRouter; other providers offer Chat with an explanation.
+In the download directory, run the command for your file. For a portable ZIP,
+substitute the ZIP filename in the Windows command.
 
-Desktop starts on an empty, connected harness workspace. It supplies no
-simulated conversation, file findings, tool results or context numbers.
+```powershell
+Get-FileHash .\Babel-Desktop-Setup-0.4.0-win-x64.exe -Algorithm SHA256
+```
 
-## Bundled runtime and behavior
+```sh
+sha256sum Babel-Desktop-0.4.0-linux-x64.AppImage
+```
 
-The Windows bundle includes the Desktop shell, the authoritative CLI,
-immutable prompt assets, production dependencies, and a pinned Node runtime —
-no separate npm install needed. Setup notes:
+Compare all 64 hexadecimal characters with the value after `sha256:` on
+[Get Babel](/download/). Ignore letter case. Stop if the hashes differ.
+Matching bytes cannot prove the identity of the publisher.
 
-- Provider setup saves credentials in a private plaintext `.env` under the
-  Desktop profile's `engine/config` directory by default. This is not an OS
-  keychain. Optional project storage requires explicit opt-in to an untracked,
-  Git-ignored destination. Existing process environment variables take
-  precedence. Desktop does not import credentials from other apps.
-- Desktop does not start Docker, change Windows policy, or switch to
-  unrestricted host execution. The default `safe_repo` profile still applies.
-  A running Docker daemon alone is insufficient: Setup and run admission also
-  check the saved image's shell and Git execution. Image checks do not mount
-  your project or receive provider keys.
-- UI preferences live under `%APPDATA%\babel-north-star-desktop`; CLI state
-  lives under that profile's `engine` directory. Nothing writes back to bundled
-  resources.
+## Launch Desktop
 
-## Explicitly unqualified
+- **Windows** — run the per-user installer, or extract the portable ZIP before
+  launching the executable. Windows may warn about unsigned packages.
+  Do not disable security protections. See the [Windows installation guide](https://github.com/gthgomez/Babel/blob/v0.4.0/babel-desktop/docs/INSTALL-WINDOWS.md).
+- **Linux** — after verifying the AppImage in your download directory, run the
+  following commands. The [Linux guide](https://github.com/gthgomez/Babel/blob/v0.4.0/babel-desktop/docs/INSTALL-LINUX.md)
+  includes a workaround for systems without FUSE.
 
-Per the product's own installation notes:
+```sh
+chmod +x Babel-Desktop-0.4.0-linux-x64.AppImage
+./Babel-Desktop-0.4.0-linux-x64.AppImage
+```
 
-- No code-signing identity, SmartScreen reputation, or automatic updater.
-- Active model-task shutdown on quit is not qualified.
-- Cross-version profile migration is not qualified.
+For macOS, [install the CLI](/docs/getting-started/install/).
 
-The app remains unsigned. Checksums verify bytes, not publisher identity.
-Do not disable Windows security settings to run it. Model calls require a
-working provider and can incur charges; credential presence does not prove
-authentication. A successful scoped test does not establish general coding
-reliability.
+## Connect a project and a model
+
+1. Launch Babel and select **Providers and models**. Choose a provider.
+2. Use the masked key field when needed. Enable a model and choose a default.
+3. Open a trusted project and confirm the exact directory you want Babel to use.
+4. Try a read-only request, then inspect the proposed changes, tool activity and test results.
+
+New project chats use `host_native`. Commands run with your account permissions.
+A resumed session keeps its recorded boundary. Sessions using `safe_repo` need
+Docker and a configured image. See [execution profiles](/docs/safety/execution-profiles/).
+
+Private Desktop credentials use Electron OS protection. Legacy plaintext credentials
+can remain after migration. Optional project storage uses a plaintext, ignored file.
+Prefer private storage and keep originals secure. Saving a key does not prove
+provider access. Model calls may incur charges.
+
+## Upgrade
+
+Download the new version manually and verify its checksum. Back up your profile
+before changing versions. Keep the previous verified package until your projects
+and provider setup work. Desktop does not install updates automatically.
 
 <DocsSourceNote
   pageType="reference"
-  sourceRevision="abc05bb482085d31bb71eb5a159dd3fa5f2c78ac"
-  reviewedAt="2026-10-14"
-  sourcePaths={["babel-desktop/README.md", "babel-desktop/docs/INSTALL-WINDOWS.md"]}
+  sourceRevision="1cdec49e7cdd66d6075246d9e5a7b1e1682d09e8"
+  reviewedAt="2026-12-12"
+  sourcePaths={["README.md", "babel-desktop/docs/INSTALL-WINDOWS.md", "babel-desktop/docs/INSTALL-LINUX.md"]}
   interfaces={["Desktop"]}
-  prerequisites={["Windows x64"]}
+  prerequisites={["Windows x64 or Linux x64"]}
 />

@@ -23,6 +23,8 @@ deployment; merge permission must cover that consequence):
 
 ## Post-deploy (hosted) verification
 
+Run `node scripts/check-deployment.mjs` from the reviewed site checkout with Playwright Chromium installed. For local checks against the built static server on port 4173, use `--local` (hosted redirects excluded).
+
 - Confirm delivered headers (X-Frame-Options, nosniff, Referrer-Policy).
 - Confirm search, theme, code copy work under the delivered headers.
 - Confirm legacy redirects (/demo → /tour, /index.html → /) with queries.

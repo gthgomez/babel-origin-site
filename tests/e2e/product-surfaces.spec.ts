@@ -32,6 +32,12 @@ test.describe("tour", () => {
     await expect(visibleLabels.first()).toBeVisible();
   });
 
+  test("tour preserves the nonzero exit for an unverified patch", async ({page}) => {
+    await page.goto("/tour/");
+    await page.getByRole("tab", {name:"Evidence"}).click();
+    await expect(page.locator(".tour-panel:not([hidden])")).toContainText("UNVERIFIED_PATCH exits with code 6");
+  });
+
   test("reference label survives tab switching", async ({ page }) => {
     await page.goto("/tour/");
     const tabs = page.locator('[role="tab"]');
@@ -73,7 +79,7 @@ test.describe("download", () => {
     );
     expect(availableBinaries.length).toBeGreaterThan(0);
     for (const dist of availableBinaries) {
-      const link = page.locator(`.actions a[href="${dist.assetUrl}"]`);
+      const link = page.locator(`${dist.kind === "npm" ? ".card" : ".actions"} a[href="${dist.assetUrl}"]`);
       await expect(link).toHaveCount(1);
       if ((dist as { signingState: string }).signingState === "unsigned") {
         const action = page.locator(".action").filter({
@@ -94,10 +100,20 @@ test.describe("download", () => {
       await expect(label).toHaveCount(1);
       await expect(label.locator("strong a")).toHaveCount(0);
     }
-    // npm must be shown as not published to the registry.
-    await expect(page.locator("body")).toContainText(/no published npm package/i);
+    const npm = snapshot.distributions.find((d: {kind: string}) => d.kind === "npm")!;
+    await expect(page.locator("body")).toContainText(`npm install --global babel-harness@${npm.version!.slice(1)}`);
+    await expect(page.getByRole("link", { name: /linux x64 appimage/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Windows x64 setup/i })).toBeVisible();
   });
 });
+
+for (const route of ["/status/", "/download/"]) {
+  test(route + " keeps checksums within the mobile viewport", async ({ page }) => {
+    await page.setViewportSize({width:360, height:800});
+    await page.goto(route);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
 
 test.describe("status", () => {
   test("status page is a dated snapshot, not live monitoring", async ({ page }) => {
